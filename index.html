@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Veridian Haven </title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#293447;
+      --gold:#b58b5b;
+      --soft:#f5f3f1;
+      --accent:#e9efe9;
+      --dark-overlay: rgba(17,24,34,0.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#111;
+      background:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    
+    .navbar{
+      position:fixed;
+      top:0; left:0; right:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 40px;
+      z-index:20;
+      color:#fff;
+      pointer-events:auto;
+    }
+    .nav-left, .nav-right{display:flex; gap:22px; align-items:center;}
+    .nav-link{
+      color:rgba(255,255,255,0.9);
+      text-decoration:none;
+      font-weight:500;
+      transition:color .2s, transform .15s;
+      cursor:pointer;
+    }
+    .nav-link:hover{ color:var(--gold); transform:translateY(-2px); }
+
+    .logo{
+      font-family:"Playfair Display";
+      font-size:22px;
+      letter-spacing:1px;
+      color:rgba(255,255,255,0.95);
+      text-align:center;
+      margin:0 18px;
+    }
+
+   
+    .hero{
+      height:72vh;
+      min-height:520px;
+      background-image:
+        linear-gradient(to bottom, rgba(7,10,14,0.15), rgba(7,10,14,0.35)),
+        url('https://i.pinimg.com/1200x/69/1c/91/691c91e6d6f16f4c20d084022d6ee2e7.jpg');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding-top:70px;
+      position:relative;
+      color:white;
+      text-align:center;
+    }
+
+    .hero .logo-circle{
+      width:84px;height:84px;border-radius:50%;
+      border:3px solid rgba(255,255,255,0.85);
+      display:flex;align-items:center;justify-content:center;
+      margin-bottom:14px;
+      font-family:"Playfair Display";
+      font-weight:700;
+    }
+
+    .hero h1{
+      font-family:"Playfair Display"; font-size:48px;
+      line-height:1.05;
+      margin:6px 12px 22px;
+      text-shadow:0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    
+    .search-pill{
+      background:rgba(255,255,255,0.96);
+      display:flex;
+      gap:14px;
+      align-items:center;
+      padding:12px 18px;
+      border-radius:36px;
+      box-shadow:0 8px 30px rgba(3,6,10,0.25);
+      max-width:720px;
+      width:92%;
+      margin-top:8px;
+    }
+    .search-item{
+      display:flex; align-items:center; gap:8px; color:#222;
+      font-size:14px; padding:6px 8px;
+    }
+    .search-item svg{opacity:0.7}
+    .pill-divider{width:1px; height:36px; background:rgba(0,0,0,0.06)}
+    .arrow-btn{
+      margin-left:auto;
+      width:46px; height:46px; border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      background:var(--gold); color:white; border:none; cursor:pointer;
+      transition: transform .12s, filter .12s;
+    }
+    .arrow-btn:hover{ transform:translateY(-3px); filter:brightness(.95); }
+
+   
+    .container{ max-width:1200px; margin:48px auto; padding:0 20px; }
+
+    .welcome{
+      display:flex; gap:36px; align-items:flex-start; margin-top:14px;
+    }
+    .welcome .images{ width:36%; position:relative; }
+    .img-top{
+      border:6px solid var(--soft);
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      border-radius:6px;
+      overflow:hidden;
+    }
+    .img-bottom{
+      position:absolute; left:12px; bottom:-28px; width:68%;
+      border:6px solid var(--soft);
+      border-radius:6px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+    .img-top img, .img-bottom img{ display:block; width:100%; height:100%; object-fit:cover; }
+
+    .welcome .text{ width:64%; }
+    .welcome h2{
+      font-family:"Playfair Display";
+      font-size:34px;
+      margin:0 0 18px;
+    }
+    .welcome p{ color:#4b4b4b; line-height:1.6; margin-bottom:12px; }
+
+   
+    .services{
+      background:var(--navy);
+      color:white;
+      margin-top:48px;
+      padding:56px 0;
+      position:relative;
+      overflow:hidden;
+    }
+    .services .container{ display:flex; gap:24px; align-items:flex-start; position:relative; }
+    .vertical-label{
+      width:120px;
+      color:rgba(255,255,255,0.12);
+      font-family:"Playfair Display";font-size:36px;
+      letter-spacing:6px;
+      writing-mode:vertical-rl;
+      transform:rotate(180deg);
+      text-align:center;
+      margin-right:18px;
+    }
+    .service-list{ flex:1; padding:10px 20px; display:flex; flex-direction:column; gap:28px; }
+    .service-item{ display:flex; gap:18px; align-items:center; }
+    .service-item img{ width:220px; height:120px; object-fit:cover; border-radius:14px; box-shadow:0 8px 18px rgba(0,0,0,0.25); }
+    .service-item h3{ margin:0; font-size:18px; font-weight:700; }
+    .service-item p{ margin:6px 0 0; color:rgba(255,255,255,0.85); }
+
+   
+    .service-list::before{
+      content:"";
+      position:absolute;
+      left:180px;
+      top:0; bottom:0;
+      width:2px;
+      background:rgba(255,255,255,0.08);
+      transform:translateX(-1px);
+    }
+
+    
+    .faq{ padding:48px 0; }
+    .faq-item{ border-bottom:1px solid rgba(0,0,0,0.08); padding:18px 0; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
+    .faq-item .q{ font-weight:600; }
+    .faq-item .plus{ font-size:20px; transition:transform .18s; color:#222; }
+    .faq-item.open .plus{ transform:rotate(45deg); }
+    .faq-answer{ max-height:0; overflow:hidden; transition:max-height .28s ease; color:#444; margin-top:8px; }
+
+    
+    .footer{ display:flex; gap:20px; padding:26px 0; align-items:flex-start; background:#fff; border-top:1px solid rgba(0,0,0,0.04); }
+    .contacts{ width:260px; background:var(--navy); color:white; padding:18px; border-radius:6px; }
+    .map{ flex:1; border-radius:6px; overflow:hidden; min-height:160px; background:#e6eef8; }
+
+    
+    @media (max-width:980px){
+      .welcome{ flex-direction:column; }
+      .welcome .images, .welcome .text{ width:100%; }
+      .services .container{ flex-direction:column; }
+      .service-list::before{ left:60px; }
+      .service-item img{ width:140px; height:84px; }
+      .vertical-label{ display:none; }
+      .hero h1{ font-size:34px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <a class="nav-link" href="catalog.html" >Каталог</a>
+      <a class="nav-link" href="lk.html" >Личный кабинет</a>
+    </div>
+
+    <div class="logo">
+      Veridian Haven
+    </div>
+
+    <div class="nav-right">
+      <div style="text-align:right;">
+        <div style="font-weight:600">+7 990-123-4567</div>
+        <div style="font-size:13px; opacity:0.9">ул. Приморская 1</div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="logo-circle">VH</div>
+    <h1>Ваш идеальный отдых начинается здесь</h1>
+
+    <div class="search-pill" style="width:72%;">
+      <div class="search-item" title="Даты">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 10h6M3 7h18M21 21H3V7h18v14z" stroke="#333" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>Дата заезда - Дата выезда</div>
+      </div>
+
+      <div class="pill-divider"></div>
+
+      <div class="search-item" title="Гости">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5S14.343 11 16 11zM8 11c1.657 0 3-1.567 3-3.5S9.657 4 8 4 5 5.567 5 7.5 6.343 11 8 11zM2 20v-1c0-2.761 4.477-5 10-5s10 2.239 10 5v1H2z" stroke="#333" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>Количество гостей</div>
+      </div>
+
+      <button class="arrow-btn" title="Найти" onclick="window.location.href='zabr.html'">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <section class="welcome">
+        <div class="images">
+          <div class="img-top" style="height:260px;">
+            <img src="https://i.pinimg.com/1200x/6e/61/fc/6e61fc217af1a5749a057baae52a2f8f.jpg" alt="">
+          </div>
+          <div class="img-bottom" style="height:130px;">
+            <img src="https://i.pinimg.com/1200x/fc/46/2b/fc462b369b39782187904cb0fc9eb986.jpg" alt="">
+          </div>
+        </div>
+
+        <div class="text">
+          <h2>Добро пожаловать в Veridian Haven</h2>
+          <p>Оазис современного комфорта, раскинувшийся в одном из самых живописных уголков на побережье. Наш отель — это идеальное место для семейного отдыха, романтического побега или продуктивной рабочей поездки. Каждый уголок продуман для вашего удобства.</p>
+          <p>Наслаждайтесь продуманным сервисом, уникальным дизайном и близостью к природе — всё создано, чтобы каждый день на отдыхе дарил вам вдохновение и расслабление.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="services" aria-label="Основные услуги">
+      <div class="container">
+        <div class="vertical-label">БЕСПЛАТНО</div>
+
+        <div class="service-list">
+          <div class="service-item">
+            <img src="https://i.pinimg.com/1200x/7b/96/86/7b96867d470b433b47ebf4a2a0aaf3ea.jpg" alt="">
+            <div>
+              <h3>SPA и сауна</h3>
+              <p>Гармония и релаксация</p>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="https://i.pinimg.com/1200x/81/78/74/8178745347f6c499cee9c845e7610c3d.jpg" alt="">
+            <div>
+              <h3>Спортивный зал</h3>
+              <p>Для любителей спорта</p>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="https://i.pinimg.com/1200x/15/a0/c5/15a0c5900cec08b40b6393e9fb34bbd8.jpg" alt="">
+            <div>
+              <h3>Бассейны</h3>
+              <p>Для детей и взрослых</p>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="https://i.pinimg.com/736x/3b/34/d2/3b34d26d899c7b946c30dfbafeba6bc3.jpg" alt="">
+            <div>
+              <h3>Экскурсии</h3>
+              <p>На самые красивые водопады страны</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="faq" aria-label="Вопросы и ответы">
+        <h2 style="font-family:Playfair Display; margin-bottom:18px;">Часто задаваемые вопросы</h2>
+
+        <div class="faq-item" tabindex="0">
+          <div class="q">Вы предоставляете завтраки? Есть ли в отеле кафе или ресторан?</div>
+          <div class="plus">+</div>
+          <div class="faq-answer">Да, континентальный завтрак включён в некоторые тарифы. На территории есть ресторан с местной и международной кухней, а также уютное кафе у бассейна.</div>
+        </div>
+
+        <div class="faq-item" tabindex="0">
+          <div class="q">У отеля есть своя автопарковка?</div>
+          <div class="plus">+</div>
+          <div class="faq-answer">Да, имеется охраняемая парковка для гостей. Услуга частично бесплатна — уточняйте при бронировании.</div>
+        </div>
+
+        <div class="faq-item" tabindex="0">
+          <div class="q">Возможен ли заезд с животными?</div>
+          <div class="plus">+</div>
+          <div class="faq-answer">Мы принимаем маленьких и средних собак по предварительному запросу. Могут взиматься дополнительные сборы.</div>
+        </div>
+
+        <div class="faq-item" tabindex="0">
+          <div class="q">Возможно ли заселение раньше 12 часов?</div>
+          <div class="plus">+</div>
+          <div class="faq-answer">Раннее заселение зависит от наличия номера — рекомендуем связаться с регистрацией заранее.</div>
+        </div>
+
+        <div class="faq-item" tabindex="0">
+          <div class="q">Есть ли уборка номеров?</div>
+          <div class="plus">+</div>
+          <div class="faq-answer">Ежедневная уборка входит в стандартный сервис. Также мы можем организовать уборку по требованию или услуги прачечной.</div>
+        </div>
+      </section>
+
+      <section class="footer">
+        <div class="contacts">
+          <h3 style="margin:0 0 8px; font-family:Playfair Display;">Контакты</h3>
+          <div style="font-weight:600; margin-bottom:6px;">+7 990-123-4567</div>
+          <div style="font-size:14px; opacity:0.9; margin-bottom:12px;">г. Сочи, ул. Приморская 1</div>
+          <div style="font-size:14px;">info@vhhotel.ru</div>
+          <div style="margin-top:12px; display:flex; gap:8px;">
+            <a href="#" style="background:#fff; color:var(--navy); padding:8px; border-radius:6px; text-decoration:none; font-weight:600;">VK</a>
+            <a href="#" style="background:#fff; color:var(--navy); padding:8px; border-radius:6px; text-decoration:none; font-weight:600;">IG</a>
+          </div>
+        </div>
+
+        <div class="map">
+          <img src="https://img.ixbt.site/live/images/original/08/11/28/2025/03/25/4607014391.png" alt="map" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+  
+    document.querySelectorAll('.faq-item').forEach(item=>{
+      const q = item.querySelector('.q');
+      const plus = item.querySelector('.plus');
+      const ans = item.querySelector('.faq-answer');
+
+      
+      function toggle(){
+        const open = item.classList.toggle('open');
+        if(open){
+          plus.textContent = '×';
+          ans.style.maxHeight = ans.scrollHeight + 18 + 'px';
+        } else {
+          plus.textContent = '+';
+          ans.style.maxHeight = '0';
+        }
+      }
+      item.addEventListener('click', toggle);
+      item.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+    });
+
+    
+    window.addEventListener('resize', ()=>{
+      document.querySelectorAll('.faq-item').forEach(item=>{
+        const ans = item.querySelector('.faq-answer');
+        if(item.classList.contains('open')){
+          ans.style.maxHeight = ans.scrollHeight + 18 + 'px';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Veridian Haven — Вход</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#293447;
+      --gold:#b58b5b;
+      --soft:#f5f3f1;
+      --accent:#e9efe9;
+      --dark-overlay: rgba(17,24,34,0.55); 
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #111;
+      background: #000;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(var(--dark-overlay), var(--dark-overlay)),
+        url('akula.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .topbar {
+      width: 100%;
+      padding: 26px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-circle {
+      width:56px;
+      height:56px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,0.9);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-family: "Playfair Display", serif;
+      font-weight:700;
+      font-size: 20px; 
+    }
+    .site-name {
+      color: #fff;
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      letter-spacing: 1px;
+    }
+
+    .register-btn-top {
+      background: var(--gold);
+      color: #fff;
+      border: 0;
+      padding: 10px 20px;
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: filter .12s, transform .08s;
+    }
+    .register-btn-top:hover { filter: brightness(.94); transform: translateY(-2px); }
+
+  
+    .form-wrap {
+      width: 100%;max-width: 860px;
+      margin-top: 20px; 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 100px;
+    }
+
+    .form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .input {
+      width: 70%;
+      max-width: 680px;
+      min-width: 280px;
+      height: 56px;
+      border-radius: 16px;
+      border: 0;
+      padding: 0 22px;
+      font-size: 16px;
+      outline: none;
+      background: #fff; 
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+
+    .input::placeholder { color: #777; }
+
+    .forgot-password-link {
+      color: #fff; 
+      font-size: 16px;
+      text-decoration: none; 
+      margin-top: 4px; 
+      margin-bottom: 20px; 
+      cursor: pointer;
+      transition: color .12s;
+      background: none; 
+      border: none; 
+      padding: 0; 
+      font-family: inherit; 
+    }
+    .forgot-password-link:hover {
+      color: var(--gold); 
+    }
+
+    .login-btn-main {
+      width: 360px;
+      max-width: 80%;
+      height: 64px;
+      border-radius: 16px;
+      border: 0;
+      background: var(--gold);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      transition: transform .08s, filter .12s;
+    }
+    .login-btn-main:hover { filter: brightness(.95); transform: translateY(-3px); }
+
+    @media (max-width: 760px) {
+      .site-name { font-size: 24px; }
+      .logo-circle { width: 48px; height: 48px; font-size: 18px; }
+      .input { width: 88%; height: 50px; border-radius: 12px; }
+      .login-btn-main { width: 84%; height: 56px; font-size: 18px; }
+      .register-btn-top { padding: 8px 16px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body> <div class="hero">
+    <div class="topbar">
+      <div class="logo">
+        <div class="logo-circle">VH</div>
+        <div class="site-name">Veridian Haven</div>
+      </div>
+      <button class="register-btn-top" id="registerBtnTop" onclick="window.location.href='zabr.html'">Зарегистрироваться</button>
+    </div>
+
+    <div class="form-wrap">
+      <div class="form">
+        <input class="input" type="email" placeholder="Почта" id="email">
+        <input class="input" type="tel" placeholder="Номер телефона" id="phone">
+        <input class="input" type="password" placeholder="Пароль" id="password">
+        <button class="forgot-password-link" id="forgotPasswordBtn" onclick="alert('Вспоминайте')">Забыли пароль?</button>
+        <button class="login-btn-main" id="loginBtnMain" >Войти</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('registerBtnTop').addEventListener('click', function(){
+    });
+    document.getElementById('forgotPasswordBtn').addEventListener('click', function(){
+    });
+    document.getElementById('loginBtnMain').addEventListener('click', function(){
+      var email = document.getElementById('email').value;
+      var phone = document.getElementById('phone').value; 
+      var password = document.getElementById('password').value;
+
+      if (!email || !phone || !password) {
+        alert('Пожалуйста, заполните все поля.');
+        return;
+      }
+
+      alert('Вход выполнен. Добро пожаловать!');
+      window.location.href='index.html'; 
+    });
+  </script>
+
+</body>
+</html>
